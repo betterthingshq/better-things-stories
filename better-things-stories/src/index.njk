@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: "Stories from your community"
+---
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <p class="hero-banner__eyebrow">Better Things · Stories</p>
+  <h1 class="hero-banner__title">Meet the people<br>behind your <em>community</em></h1>
+  <p class="hero-banner__desc">Provider stories, session guides and inspiration from the Better Things community — fitness, wellness, enrichment and more, hosted in homes across Southeast Asia.</p>
+</section>
+
+<!-- CATEGORY FILTER BAR -->
+<nav class="filter-bar" aria-label="Filter by category">
+  <div class="filter-bar__inner">
+    <a href="/" class="filter-bar__item active">All</a>
+    {% for cat in site.categories %}
+    <a href="/{{ cat.slug }}/" class="filter-bar__item">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+<!-- POST GRID -->
+<div class="container">
+  {% if collections.posts.length > 0 %}
+  <div class="post-grid" style="padding: 2px 0;">
+    {% for post in collections.posts %}
+      {% if loop.first %}
+        {% set featured = true %}
+        <div class="post-grid__featured">
+          {% set post = post %}
+          {% include "post-card.njk" %}
+        </div>
+        {% set featured = false %}
+      {% else %}
+        <div>
+          {% set featured = false %}
+          {% include "post-card.njk" %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>Stories coming soon</h3>
+    <p>The first provider stories are on their way. Check back shortly.</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- HUB SEO SECTION — links to all category hubs -->
+<section class="section" style="border-top: 1px solid var(--border); margin-top: 3rem;">
+  <div class="container">
+    <h2 class="section-heading">Explore by category</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
+      {% for cat in site.categories %}
+      <a href="/{{ cat.slug }}/" style="display:block; padding: 1.5rem; background: var(--white); border: 1px solid var(--border); border-radius: 4px; transition: border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">
+        <p style="font-size:0.65rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">{{ cat.name }}</p>
+        <p style="font-family:var(--serif); font-size:1.05rem; color:var(--ink); line-height:1.3; margin-bottom:0.5rem;">{{ cat.description }}</p>
+        <p style="font-size:0.72rem; color:var(--gold); font-weight:500; letter-spacing:0.05em;">Read stories →</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

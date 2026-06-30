@@ -1,0 +1,114 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Media / image uploads
+media_folder: "src/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+# Show CMS preview pane
+show_preview_links: true
+
+collections:
+  - name: "posts"
+    label: "Stories"
+    label_singular: "Story"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "/{{slug}}/"
+    editor:
+      preview: false
+
+    fields:
+
+      # ── Core ──────────────────────────────────────────────
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        hint: "The headline of the story. Keep it compelling — this appears on cards and in Google."
+
+      - label: "Excerpt"
+        name: "excerpt"
+        widget: "text"
+        hint: "1–2 sentence summary. Used on cards, SEO meta description and social sharing. Max 160 characters."
+
+      - label: "Publish Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        default: ""
+
+      # ── Images ────────────────────────────────────────────
+      - label: "Hero Image"
+        name: "hero_image"
+        widget: "image"
+        required: false
+        hint: "Main cover image. Recommended: 1200×675px (16:9). Appears at the top of the article and on social shares."
+
+      - label: "Additional Images"
+        name: "images"
+        widget: "list"
+        required: false
+        hint: "Extra images you can reference in the article body."
+        field:
+          label: "Image"
+          name: "image"
+          widget: "image"
+
+      # ── Body ──────────────────────────────────────────────
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Write the full story here. Use headings, quotes and images. Aim for 400–800 words for good SEO."
+
+      # ── Provider ──────────────────────────────────────────
+      - label: "Provider Name"
+        name: "provider_name"
+        widget: "string"
+        required: false
+        hint: "The full name of the featured provider (e.g. Lim Shuping). Appears in the booking CTA."
+
+      - label: "Provider Session Link"
+        name: "provider_link"
+        widget: "string"
+        required: false
+        hint: "Paste the full URL to their live session on Better Things (e.g. https://home.betterthings.io/Session?id=31). This powers the 'Book Now' button."
+
+      # ── Taxonomy ──────────────────────────────────────────
+      - label: "Categories"
+        name: "tags"
+        widget: "select"
+        multiple: true
+        hint: "Select all that apply. The first tag you choose becomes the primary category page this post appears under."
+        options:
+          - { label: "Fitness",               value: "fitness" }
+          - { label: "Wellness",              value: "wellness" }
+          - { label: "Children's Enrichment", value: "children-enrichment" }
+          - { label: "Family",                value: "family" }
+          - { label: "Culinary",              value: "culinary" }
+          - { label: "Social",                value: "social" }
+          - { label: "Work & Productivity",   value: "work-and-productivity" }
+          - { label: "Pets",                  value: "pets" }
+          - { label: "Culture",               value: "culture" }
+          - { label: "Others",                value: "others" }
+
+      # ── SEO / Meta ────────────────────────────────────────
+      - label: "SEO Title (optional)"
+        name: "seo_title"
+        widget: "string"
+        required: false
+        hint: "Overrides the page <title> tag. Leave blank to use the story title. Max 60 characters."
+
+      - label: "Featured Post"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        hint: "Pin this story to the featured slot at the top of its category page."
+
+      # ── Layout ────────────────────────────────────────────
+      - label: "Layout"
+        name: "layout"
+        widget: "hidden"
+        default: "post.njk"

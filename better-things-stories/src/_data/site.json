@@ -1,0 +1,22 @@
+{
+  "name": "Better Things",
+  "tagline": "Stories from your community",
+  "description": "Discover the people, sessions and stories behind Better Things — a platform for fitness, wellness and enrichment experiences hosted in homes and buildings across Southeast Asia.",
+  "url": "https://stories.betterthings.io",
+  "mainSiteUrl": "https://betterthings.io",
+  "bookingUrl": "https://home.betterthings.io",
+  "instagram": "https://www.instagram.com/betterthingshq",
+  "twitter": "https://x.com/betterthingshq",
+  "categories": [
+    { "name": "Fitness",                "slug": "fitness",                "description": "Personal trainers, HIIT coaches, pilates instructors and more — bringing movement to your home." },
+    { "name": "Wellness",               "slug": "wellness",               "description": "Yoga teachers, meditation guides and wellness practitioners nurturing mind and body at home." },
+    { "name": "Children's Enrichment",  "slug": "children-enrichment",    "description": "Playgroup facilitators, tutors and activity leaders making childhood richer, one session at a time." },
+    { "name": "Family",                 "slug": "family",                 "description": "Shared experiences designed for the whole household — because the best things are enjoyed together." },
+    { "name": "Culinary",               "slug": "culinary",               "description": "Home cooks, chefs and food educators bringing the art of cooking into your kitchen." },
+    { "name": "Social",                 "slug": "social",                 "description": "Community events, hosted gatherings and social sessions that bring neighbours together." },
+    { "name": "Work & Productivity",    "slug": "work-and-productivity",  "description": "AI coaches, focus facilitators and productivity experts helping you do your best work from home." },
+    { "name": "Pets",                   "slug": "pets",                   "description": "Trainers, groomers and pet care professionals who come to you and your furry family." },
+    { "name": "Culture",                "slug": "culture",                "description": "Language tutors, arts practitioners and cultural guides expanding horizons from your living room." },
+    { "name": "Others",                 "slug": "others",                 "description": "Every session that defies a single category — unique, unexpected and worth discovering." }
+  ]
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if title %}{{ title }} — {% endif %}{{ site.name }} Stories</title>
+  <meta name="description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.name }} Stories{% endif %}">
+  <meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
+  {% if hero_image %}<meta property="og:image" content="{{ site.url }}{{ hero_image }}">{% endif %}
+  <meta property="og:site_name" content="{{ site.name }} Stories">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@betterthingshq">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "{% if layout == 'post.njk' %}Article{% else %}WebSite{% endif %}",
+    "name": "{% if title %}{{ title }}{% else %}{{ site.name }} Stories{% endif %}",
+    "url": "{{ site.url }}{{ page.url }}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ site.name }}",
+      "url": "{{ site.mainSiteUrl }}"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__brand">
+        <a href="/" class="site-header__logo">
+          Better <span>Things</span>
+        </a>
+        <span class="site-header__sub">Stories</span>
+      </div>
+
+      <nav class="site-header__nav" aria-label="Main navigation">
+        {% for cat in site.categories %}
+        <a href="/{{ cat.slug }}/" {% if page.url == '/' + cat.slug + '/' %}class="active"{% endif %}>{{ cat.name }}</a>
+        {% endfor %}
+        <a href="{{ site.bookingUrl }}" class="site-header__cta" target="_blank" rel="noopener">Book a Session</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('site-header').classList.toggle('nav-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a href="/" class="site-header__logo">Better <span style="color:var(--gold-light)">Things</span> Stories</a>
+        <p>{{ site.description }}</p>
+      </div>
+
+      <div>
+        <p class="site-footer__heading">Categories</p>
+        <nav class="site-footer__links">
+          {% for cat in site.categories %}
+          <a href="/{{ cat.slug }}/">{{ cat.name }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <div>
+        <p class="site-footer__heading">Better Things</p>
+        <nav class="site-footer__links">
+          <a href="{{ site.mainSiteUrl }}" target="_blank">Main Site</a>
+          <a href="{{ site.bookingUrl }}" target="_blank">Book a Session</a>
+          <a href="{{ site.mainSiteUrl }}/pages/about" target="_blank">About Us</a>
+          <a href="{{ site.mainSiteUrl }}/pages/privacy-policy" target="_blank">Privacy Policy</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {{ site.name }} {{ "" | date("yyyy") }}. All rights reserved.</span>
+      <div class="site-footer__social">
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{{ site.twitter }}" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="{{ site.mainSiteUrl }}" target="_blank" rel="noopener">betterthings.io</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

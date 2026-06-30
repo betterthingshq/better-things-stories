@@ -1,0 +1,78 @@
+---
+pagination:
+  data: site.categories
+  size: 1
+  alias: cat
+permalink: "/{{ cat.slug }}/"
+layout: base.njk
+---
+
+<!-- CATEGORY HERO -->
+<section class="category-hero">
+  <div class="container">
+    <p class="category-hero__eyebrow">Better Things Stories</p>
+    <h1 class="category-hero__title">{{ cat.name }}</h1>
+    <p class="category-hero__desc">{{ cat.description }}</p>
+    {% set catPosts = collections.posts | selectattr("data.tags", "contains", cat.slug) | list %}
+    <p class="category-hero__count">{{ catPosts | length }} {% if catPosts | length == 1 %}story{% else %}stories{% endif %}</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<nav class="filter-bar" aria-label="Filter by category">
+  <div class="filter-bar__inner">
+    <a href="/" class="filter-bar__item">All</a>
+    {% for c in site.categories %}
+    <a href="/{{ c.slug }}/" class="filter-bar__item {% if c.slug == cat.slug %}active{% endif %}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+<!-- POSTS -->
+<div class="container">
+  {% set filteredPosts = [] %}
+  {% for post in collections.posts %}
+    {% if post.data.tags and cat.slug in post.data.tags %}
+      {% set filteredPosts = (filteredPosts.push(post), filteredPosts) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if filteredPosts.length > 0 %}
+  <div class="post-grid" style="padding: 2px 0;">
+    {% for post in filteredPosts %}
+      {% if loop.first %}
+        <div class="post-grid__featured">
+          {% set featured = true %}
+          {% include "post-card.njk" %}
+        </div>
+        {% set featured = false %}
+      {% else %}
+        <div>
+          {% set featured = false %}
+          {% include "post-card.njk" %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h3>Stories coming soon</h3>
+    <p>We're working on {{ cat.name }} stories. In the meantime, <a href="/" style="color:var(--gold)">browse all posts</a>.</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- BACK TO ALL + OTHER CATEGORIES -->
+<section class="section" style="border-top: 1px solid var(--border); margin-top: 3rem;">
+  <div class="container">
+    <h2 class="section-heading">More to explore</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <a href="/" class="tag" style="font-size:0.72rem; padding: 0.4rem 0.9rem;">All Stories</a>
+      {% for c in site.categories %}
+        {% if c.slug != cat.slug %}
+        <a href="/{{ c.slug }}/" class="tag" style="font-size:0.72rem; padding: 0.4rem 0.9rem;">{{ c.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

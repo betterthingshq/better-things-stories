@@ -1,0 +1,111 @@
+---
+layout: base.njk
+---
+
+{% set primaryTag = tags[0] if tags else "others" %}
+{% set catName = "" %}
+{% for cat in site.categories %}
+  {% if cat.slug == primaryTag %}{% set catName = cat.name %}{% endif %}
+{% endfor %}
+
+<!-- POST HEADER -->
+<article>
+  <div class="container">
+    <header class="post-header">
+      <div class="post-header__eyebrow">
+        <a href="/{{ primaryTag }}/" class="post-header__back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          {{ catName if catName else "All Stories" }}
+        </a>
+        {% if catName %}<span class="post-header__category">{{ catName }}</span>{% endif %}
+      </div>
+
+      <h1 class="post-header__title">{{ title }}</h1>
+
+      <div class="post-header__meta">
+        {% if provider_name %}<span>By <strong>{{ provider_name }}</strong></span>{% endif %}
+        <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+      </div>
+    </header>
+  </div>
+
+  {% if hero_image %}
+  <img
+    class="post-hero-image"
+    src="{{ hero_image }}"
+    alt="{{ title }}"
+    width="1200" height="675">
+  {% endif %}
+
+  <div class="container">
+    <div class="post-body">
+
+      <!-- Provider CTA (above article if provider link exists) -->
+      {% if provider_name and provider_link %}
+      <div class="provider-cta">
+        <div class="provider-cta__text">
+          <h4>Book a session with {{ provider_name }}</h4>
+          <p>Join one of {{ provider_name }}'s live sessions, hosted in your community.</p>
+        </div>
+        <a href="{{ provider_link }}" class="btn-primary" target="_blank" rel="noopener">Book Now →</a>
+      </div>
+      {% endif %}
+
+      <!-- Article body -->
+      {{ content | safe }}
+
+      <!-- Provider CTA (below article too) -->
+      {% if provider_name and provider_link %}
+      <div class="provider-cta">
+        <div class="provider-cta__text">
+          <h4>Experience it yourself</h4>
+          <p>{{ provider_name }} hosts live sessions through Better Things. Book your spot.</p>
+        </div>
+        <a href="{{ provider_link }}" class="btn-primary" target="_blank" rel="noopener">Book with {{ provider_name }} →</a>
+      </div>
+      {% endif %}
+
+      <!-- Tags -->
+      {% if tags %}
+      <div class="post-tags">
+        <span class="post-tags__label">Filed under</span>
+        {% for t in tags %}
+          {% set tName = "" %}
+          {% for cat in site.categories %}{% if cat.slug == t %}{% set tName = cat.name %}{% endif %}{% endfor %}
+          <a href="/{{ t }}/" class="tag">{{ tName if tName else t }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- RELATED POSTS -->
+  {% set relatedPosts = [] %}
+  {% for p in collections.posts %}
+    {% if p.url != page.url %}
+      {% for t in p.data.tags %}
+        {% if t in tags and relatedPosts.length < 3 %}
+          {% set relatedPosts = (relatedPosts.push(p), relatedPosts) %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  {% if relatedPosts.length > 0 %}
+  <section class="related-posts">
+    <div class="container">
+      <h2 class="section-heading">More stories like this</h2>
+      <div class="related-grid">
+        {% for post in relatedPosts %}
+        <div>
+          {% set featured = false %}
+          {% include "post-card.njk" %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</article>
